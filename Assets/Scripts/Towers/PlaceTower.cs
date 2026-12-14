@@ -65,8 +65,6 @@ public class PlaceTower : MonoBehaviour
                 Instantiate(towerPrefab, towerPosition, Quaternion.identity);
             }
 
-            Debug.Log("Check");
-
             RemovePreview(); // Clear the preview reference after placing the tower
 
             StopTowerPlacement(); // Prevent further tower placement until the player selects a new tower

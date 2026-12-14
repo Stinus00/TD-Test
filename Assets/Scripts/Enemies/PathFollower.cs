@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,14 +17,14 @@ public class PathFollower : MonoBehaviour
 
     void Start()
     {
-        playerStats = Object.FindFirstObjectByType<PlayerStats>();
+        playerStats = FindAnyObjectByType<PlayerStats>();
         enemyStats = GetComponent<EnemyStats>();
 
         if(waypointsLeft.Count == 0)
         {
             if(pathParent == null)
             {
-                waypointsLeft = new List<GameObject>(Object.FindFirstObjectByType<Waypoints>().GetWaypoints());
+                waypointsLeft = new List<GameObject>(FindAnyObjectByType<Waypoints>().GetWaypoints());
             }
             else
             {

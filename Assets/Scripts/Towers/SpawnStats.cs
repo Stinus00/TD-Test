@@ -15,7 +15,6 @@ public class SpawnStats : MonoBehaviour
     void TakeDamage(float damage)
     {
         currentHealth -= damage;
-        Debug.Log("Current health: " + currentHealth);
         if (currentHealth <= 0)
         {
             Debug.Log("Enemy destroyed");

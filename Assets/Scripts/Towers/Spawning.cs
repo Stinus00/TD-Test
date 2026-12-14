@@ -16,7 +16,7 @@ public class Spawning : MonoBehaviour
     void Start()
     {
         spawnTimer = spawnRate;
-        waypoints = Object.FindFirstObjectByType<Waypoints>();
+        waypoints = FindAnyObjectByType<Waypoints>();
         if (waypoints != null)
         {
             List<GameObject> tempWaypoints = new List<GameObject>(waypoints.GetWaypoints());

@@ -1,7 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
+using UnityEngine.InputSystem.Interactions;
 
 public class AddNewTower : EditorWindow
 {
@@ -20,10 +19,22 @@ public class AddNewTower : EditorWindow
     private float towerFireRate = 1.0f;
     private int towerCost = 5;
 
-    [MenuItem("TDTools/Add New Tower")]
-    public static void ShowWindow()
+    // Energy
+    private int towerEnergyGeneration = 10;
+
+    // Spawner
+    private float towerSpawnRate = 10.0f;
+
+    // [MenuItem("TDTools/Add New Tower")]
+    // public static void ShowWindow()
+    // {
+    //     Debug.Log("test");
+    //     GetWindow<AddNewTower>("Add New Tower");
+    // }
+
+    private void OnEnable()
     {
-        GetWindow<AddNewTower>("Add New Tower");
+        towerSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Sprites/Square.png");
     }
 
     private void OnGUI()
@@ -35,10 +46,7 @@ public class AddNewTower : EditorWindow
         towerName = EditorGUILayout.TextField("Tower Name", towerName);
         towerType = (TowerType)EditorGUILayout.EnumPopup("Tower Type", towerType);
 
-        towerRange = EditorGUILayout.FloatField("Tower Range", towerRange);
-        towerFireRate = EditorGUILayout.FloatField("Tower Fire Rate", towerFireRate);
-
-        towerSprite = (Sprite)EditorGUILayout.ObjectField("Tower Sprite", defaultSprite, typeof(Sprite), false);
+        towerSprite = (Sprite)EditorGUILayout.ObjectField("Tower Sprite", towerSprite, typeof(Sprite), false);
         towerCost = EditorGUILayout.IntField("Tower Cost", towerCost);
 
         GUILayout.Space(10);
@@ -49,6 +57,7 @@ public class AddNewTower : EditorWindow
                 bulletDamage = EditorGUILayout.FloatField("Spawned Unit Health", bulletDamage);
                 bulletSpeed = EditorGUILayout.FloatField("Spawned Unit Speed", bulletSpeed);
                 bulletPierce = EditorGUILayout.IntField("Spawned Unit Pierce", bulletPierce);
+                towerSpawnRate = EditorGUILayout.FloatField("Spawn Rate", towerSpawnRate);
                 break;
             case TowerType.Basic:
                 GUILayout.Label("Bullet Properties", EditorStyles.boldLabel);
@@ -57,6 +66,8 @@ public class AddNewTower : EditorWindow
                 bulletLifetime = EditorGUILayout.FloatField("Bullet Lifetime", bulletLifetime);
                 bulletSpeed = EditorGUILayout.FloatField("Bullet Speed", bulletSpeed);
                 bulletPierce = EditorGUILayout.IntField("Bullet Pierce", bulletPierce);
+                towerRange = EditorGUILayout.FloatField("Tower Range", towerRange);
+                towerFireRate = EditorGUILayout.FloatField("Fire Rate", towerFireRate);
             break;
             case TowerType.Support:
                 GUILayout.Label("Support Properties", EditorStyles.boldLabel);
@@ -64,7 +75,7 @@ public class AddNewTower : EditorWindow
                 break;
             case TowerType.Energy:
                 GUILayout.Label("Energy Properties", EditorStyles.boldLabel);
-                // Energy Thingies
+                towerEnergyGeneration = EditorGUILayout.IntField("Energy Generation", towerEnergyGeneration);
                 break;
 
         }
@@ -111,10 +122,11 @@ public class AddNewTower : EditorWindow
         {
             case TowerType.Spawner:
                 Spawning spawner = tower.AddComponent<Spawning>();
-                spawner.spawnRate = towerFireRate;
+                spawner.spawnRate = towerSpawnRate;
                 spawner.spawnPrefab = bulletPrefab;
                 spawner.spawnHealth = bulletDamage;
                 spawner.spawnSpeed = bulletSpeed;
+                towerRange = 1;
                 break;
             case TowerType.Basic:
                 Targetting targeting = tower.AddComponent<Targetting>();
@@ -130,10 +142,12 @@ public class AddNewTower : EditorWindow
                 break;
             case TowerType.Support:
                 // Support Thingies
+                towerRange = 1;
                 break;
             case TowerType.Energy:
                 EnergyGenerator energyGenerator = tower.AddComponent<EnergyGenerator>();
-                energyGenerator.SetVariables(towerFireRate);
+                energyGenerator.SetVariables(towerEnergyGeneration);
+                towerRange = 1;
                 // Energy Thingies
                 break;
         }
@@ -184,7 +198,6 @@ public class AddNewTower : EditorWindow
                 break;
             case TowerType.Energy:
                 preview.GetComponent<EnergyGenerator>().enabled = false;
-                // Energy Thingies
                 break;
         }
 
@@ -199,6 +212,20 @@ public class AddNewTower : EditorWindow
 
         // Clean up the temporary tower object
         DestroyImmediate(preview);
+
+        GameObject buyCard = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Buy Card.prefab"));
+        GameObject towerPrefab = Resources.Load<GameObject>($"Towers/{towerName}");
+
+        BuyCardParent buyCardParent = buyCard.GetComponent<BuyCardParent>();
+        buyCardParent.SetTowerPrefab(
+            towerPrefab
+        );
+
+        string buyCardPath = $"Assets/Prefabs/Buy Cards/BC - {towerName}.prefab";
+        PrefabUtility.SaveAsPrefabAsset(buyCard, buyCardPath);
+
+        // Clean up the buycard in the scene
+        DestroyImmediate(buyCard);
 
         Debug.Log($"New tower '{towerName}' created and saved as prefab at {prefabPath}");
     }

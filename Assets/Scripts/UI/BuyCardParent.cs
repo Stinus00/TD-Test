@@ -26,6 +26,11 @@ public class BuyCardParent : MonoBehaviour
         towerSprite = image;
     }
 
+    public void SetTowerPrefab(GameObject prefab)
+    {
+        towerPrefab = prefab;
+    }
+
     public int GetTowerPrice()
     {
         return towerPrice;
@@ -47,9 +52,9 @@ public class BuyCardParent : MonoBehaviour
             if (button != null) {
                 button.onClick.RemoveAllListeners();
                 button.onClick.AddListener(() => {
-                    TowerSelection towerSelection = Object.FindFirstObjectByType<TowerSelection>();
+                    TowerSelection towerSelection = FindAnyObjectByType<TowerSelection>();
                     if (towerSelection != null) {
-                        towerSelection.SelectTower(towerPrefab);
+                        towerSelection.BuyTower(towerPrefab);
                     } else {
                         Debug.LogError("TowerSelection script not found in the scene.");
                     }

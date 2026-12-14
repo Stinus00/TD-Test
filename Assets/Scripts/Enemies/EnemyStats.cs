@@ -40,13 +40,13 @@ public class EnemyStats : MonoBehaviour
 
     void OnDestroy()
     {
-        EnemySpawner spawner = Object.FindFirstObjectByType<EnemySpawner>();
+        EnemySpawner spawner = FindAnyObjectByType<EnemySpawner>();
         if (spawner != null)
         {
             spawner.EnemyDefeated();
         }
         
-        PlayerStats playerStats = Object.FindFirstObjectByType<PlayerStats>();
+        PlayerStats playerStats = FindAnyObjectByType<PlayerStats>();
         if (playerStats != null)
         {
             playerStats.AddMoney(moneyValue);

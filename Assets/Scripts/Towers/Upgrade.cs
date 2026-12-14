@@ -1,21 +1,37 @@
+using System;
+using NUnit.Framework.Internal;
+using Unity.GraphToolkit.Editor;
 using UnityEngine;
 
-[System.Serializable]
+[Serializable]
 public class Upgrade
 {
-    [SerializeField]
-    private string name = "Test";
+    public string name = "Test";
     [SerializeField]
     private string description = "Test Description";
+    [SerializeField]    
+    private Sprite sprite;
     [SerializeField]
     private int cost = 20;
     [SerializeField]
-    private Sprite sprite;
-    
-    private void Initialize(string name, string description, int cost) {
-        this.name = name;
-        this.description = description;
-        this.cost = cost;
-    }
+    private StatChanges statChanges;
 
+    public StatChanges GetStatChanges()
+    {
+        return statChanges;
+    }
+}
+
+[Serializable]
+public class StatChanges
+{
+    public float attackSpeedBoost = 0.0f;
+    [SerializeField]
+    public float damageBoost = 0.0f;
+    [SerializeField]
+    public float rangeBoost = 0.0f;
+    [SerializeField]
+    public int pierceBoost = 0;
+    [SerializeField]
+    public MonoBehaviour uniqueEffect;
 }

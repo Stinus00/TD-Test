@@ -34,7 +34,21 @@ public class EnemySpawner : MonoBehaviour
         enemyCounter = waves[currentWave].enemies.Count;
         Debug.Log("Enemies in current wave: " + enemyCounter);
 
+        GenerateEnergy();
+
         StartCoroutine(SpawnEnemies());
+    }
+
+    void GenerateEnergy()
+    {
+        int number = 0;
+        EnergyGenerator[] myItems = FindObjectsByType(typeof(EnergyGenerator)) as EnergyGenerator[];
+        foreach(var item in myItems)
+        {
+            number++;
+            print(number);
+            item.GenerateEnergy();         
+        }
     }
 
     IEnumerator SpawnEnemies()

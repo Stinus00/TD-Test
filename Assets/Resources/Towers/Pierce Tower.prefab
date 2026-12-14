@@ -35,7 +35,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3027693499524181261
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -92,6 +92,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!114 &6613572219060374224
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145,7 +146,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8577380929751138240
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -202,6 +203,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!61 &7461097733459573461
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -317,8 +319,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f539b5d12b3efb42805143ad260caad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradePaths
-  upgrades:
-  - name: Banana
-    description: 
-    cost: 0
+  upgradePath1:
+  - name: Damage+
+    description: Double damage
     sprite: {fileID: -5333349321414413341, guid: 06fed621ff79258439b5d3953f9a48c8, type: 3}
+    cost: 20
+    statChanges:
+      attackSpeedBoost: 0
+      damageBoost: 5
+      rangeBoost: 0
+      pierceBoost: 0
+      uniqueEffect: {fileID: 0}
+  upgradePath2:
+  - name: Attack Speed+
+    description: Double attackspeed
+    sprite: {fileID: -2699099447236000716, guid: 6f568ac92d67be34894fc324efac37c3, type: 3}
+    cost: 0
+    statChanges:
+      attackSpeedBoost: 0.5
+      damageBoost: 0
+      rangeBoost: 0
+      pierceBoost: 0
+      uniqueEffect: {fileID: 0}

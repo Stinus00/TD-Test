@@ -22,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 943729683251986186, guid: 31c79054231484442a011e181a622733, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 943729683251986186, guid: 31c79054231484442a011e181a622733, type: 3}
       propertyPath: m_AnchorMax.y
@@ -30,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 943729683251986186, guid: 31c79054231484442a011e181a622733, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 943729683251986186, guid: 31c79054231484442a011e181a622733, type: 3}
       propertyPath: m_AnchorMin.y
@@ -42,15 +42,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 943729683251986186, guid: 31c79054231484442a011e181a622733, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 56
-      objectReference: {fileID: 0}
-    - target: {fileID: 943729683251986186, guid: 31c79054231484442a011e181a622733, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 943729683251986186, guid: 31c79054231484442a011e181a622733, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2
+      value: 55
       objectReference: {fileID: 0}
     - target: {fileID: 943729683251986186, guid: 31c79054231484442a011e181a622733, type: 3}
       propertyPath: m_LocalPosition.x
@@ -82,7 +74,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 943729683251986186, guid: 31c79054231484442a011e181a622733, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: -388
       objectReference: {fileID: 0}
     - target: {fileID: 943729683251986186, guid: 31c79054231484442a011e181a622733, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -110,7 +102,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1511752907730827020, guid: 31c79054231484442a011e181a622733, type: 3}
       propertyPath: m_fontSize
-      value: 6.45
+      value: 6.1
       objectReference: {fileID: 0}
     - target: {fileID: 2237314095001065717, guid: 31c79054231484442a011e181a622733, type: 3}
       propertyPath: towerName
@@ -131,18 +123,6 @@ PrefabInstance:
     - target: {fileID: 3658704787684025639, guid: 31c79054231484442a011e181a622733, type: 3}
       propertyPath: m_Name
       value: BC - Pierce Tower
-      objectReference: {fileID: 0}
-    - target: {fileID: 6497886099522649168, guid: 31c79054231484442a011e181a622733, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6497886099522649168, guid: 31c79054231484442a011e181a622733, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6497886099522649168, guid: 31c79054231484442a011e181a622733, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -8,7 +8,7 @@ public class Placement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        playerStats = Object.FindFirstObjectByType<PlayerStats>();
+        playerStats = FindAnyObjectByType<PlayerStats>();
 
         playerStats.SpendMoney(cost);
     }

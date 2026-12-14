@@ -103,12 +103,12 @@ public class CameraMove : MonoBehaviour
     {
         if(isDragging)
         {
-            float camSize = cam.orthographicSize * 0.1f; // Adjust this factor to control drag sensitivity based on zoom level
+            float camSize = cam.orthographicSize * 0.5f; // Adjust this factor to control drag sensitivity based on zoom level
 
             Vector3 currentMousePosition = Mouse.current.position.ReadValue();
 
             Vector3 mouseDelta = currentMousePosition - lastMousePosition;
-            transform.Translate(-mouseDelta.x * moveSpeed * Time.deltaTime, -mouseDelta.y * moveSpeed * Time.deltaTime, 0);
+            transform.Translate(-mouseDelta.x * moveSpeed * Time.deltaTime * camSize, -mouseDelta.y * moveSpeed * Time.deltaTime * camSize, 0);
             lastMousePosition = currentMousePosition;
         }
     }

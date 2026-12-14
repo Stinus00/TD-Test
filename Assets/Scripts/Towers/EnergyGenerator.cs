@@ -2,11 +2,19 @@ using UnityEngine;
 
 public class EnergyGenerator : MonoBehaviour
 {
-    private float energyGeneration;
-    private float currentEnergy;
+    public int energyGeneration;
 
-    public void SetVariables(float newEnergyGeneration)
+    public void SetVariables(int newEnergyGeneration)
     {
         energyGeneration = newEnergyGeneration;
+    }
+
+    public void GenerateEnergy()
+    {
+        PlayerStats playerStats = FindAnyObjectByType<PlayerStats>();
+        if(playerStats != null)
+        {
+            playerStats.AddMoney(energyGeneration);
+        }
     }
 }
