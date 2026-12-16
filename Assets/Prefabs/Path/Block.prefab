@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1890717926806107915}
   - component: {fileID: 5100895307846002184}
   - component: {fileID: 1909787199530244040}
+  - component: {fileID: -1286060813624286476}
   m_Layer: 0
   m_Name: Block
   m_TagString: Untagged
@@ -35,7 +36,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5100895307846002184
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -92,6 +93,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!61 &1909787199530244040
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -138,3 +140,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &-1286060813624286476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1711796362116738325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16219759d79ee4ea5abacefeab2cd968, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StopSelection
+  towerSelection: {fileID: 0}

@@ -35,7 +35,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6300311235635976216
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -92,6 +92,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!114 &2775265624485682960
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115,10 +116,11 @@ GameObject:
   - component: {fileID: 533285214893677590}
   - component: {fileID: 3626221069638028258}
   - component: {fileID: 1139697760844037716}
-  - component: {fileID: 1103646459792488655}
   - component: {fileID: 3211852387195712243}
   - component: {fileID: 7463998476049536358}
   - component: {fileID: 4870555174040805379}
+  - component: {fileID: -7839736871774080549}
+  - component: {fileID: -3141703988670707569}
   m_Layer: 0
   m_Name: Basic Cannon
   m_TagString: Untagged
@@ -144,7 +146,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3626221069638028258
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -201,6 +203,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!114 &1139697760844037716
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213,26 +216,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08239e703eb6ece4fb1eb49fff07f52d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Targetting
-  range: 3
   targettingEnemy: {fileID: 0}
---- !u!114 &1103646459792488655
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4627151263653120604}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 041e5248eeb17b74890b4dbe21903142, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Shooting
-  bulletPrefab: {fileID: 4631810127160280888, guid: 2a362aa31d4c1c6459b5b108d39be4f9, type: 3}
-  shootInterval: 1
-  bulletSpeed: 20
-  bulletDamage: 5
-  bulletPierce: 1
-  bulletLifetime: 2
 --- !u!114 &3211852387195712243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,7 +229,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57fd049027b8d534ca66dbcf2adbb0f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  cost: 5
+  cost: 10
 --- !u!114 &7463998476049536358
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -258,6 +242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf4ade29327662439c793999ba5630e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  upgradePanel: {fileID: 0}
 --- !u!61 &4870555174040805379
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -304,3 +289,68 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.76266444, y: 1.0253668}
   m_EdgeRadius: 0
+--- !u!114 &-7839736871774080549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4627151263653120604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f539b5d12b3efb42805143ad260caad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradePaths
+  towerType: 0
+  upgradePath1:
+  - rid: 2031531697585782872
+  upgradePath2:
+  - rid: 2031531697585782873
+  references:
+    version: 2
+    RefIds:
+    - rid: 2031531697585782872
+      type: {class: DefaultUpgrade, ns: , asm: Assembly-CSharp}
+      data:
+        name: Damage+
+        cost: 20
+        damage: 4
+        attackSpeed: 0
+        bulletSpeed: 0
+        bulletPierce: 0
+        bulletLifetime: 0
+        towerRange: 0
+    - rid: 2031531697585782873
+      type: {class: DefaultUpgrade, ns: , asm: Assembly-CSharp}
+      data:
+        name: Big Damage+
+        cost: 20
+        damage: 5
+        attackSpeed: -0.3
+        bulletSpeed: 0
+        bulletPierce: 0
+        bulletLifetime: 0
+        towerRange: 0
+--- !u!114 &-3141703988670707569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4627151263653120604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29e3a232a71eb41578a7134d82136e73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CannonWeapon
+  bulletPrefab: {fileID: 4631810127160280888, guid: 2a362aa31d4c1c6459b5b108d39be4f9, type: 3}
+  shootInterval: 1
+  bulletSpeed: 20
+  bulletDamage: 4
+  bulletPierce: 1
+  bulletLifetime: 2
+  range: 3
+  isExplosive: 0
+  explosiveBulletPrefab: {fileID: 4631810127160280888, guid: 41887f96ff2ae419ba9533898b0626e4, type: 3}
+  explosionRange: 2
+  explosionDamage: 5

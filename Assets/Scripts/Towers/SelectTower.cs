@@ -6,16 +6,18 @@ public class SelectTower : MonoBehaviour
     [SerializeField]
     private GameObject upgradePanel;
     private TowerSelection towerSelection;
+    private UIHoverListener uiHoverListener;
 
     void Awake()
     {
         upgradePanel = GameObject.Find("UpgradeObject").transform.GetChild(0).gameObject;
         towerSelection = FindAnyObjectByType<TowerSelection>();
+        uiHoverListener = FindAnyObjectByType<UIHoverListener>();
     }
 
     void OnMouseEnter()
     {
-        if(clicked == false)
+        if(clicked == false && uiHoverListener.isUIOverride == false)
         {
             transform.GetChild(0).gameObject.SetActive(true);
         }
@@ -31,7 +33,15 @@ public class SelectTower : MonoBehaviour
 
     void OnMouseDown()
     {
-        towerSelection.SelectTower(gameObject);
+        if(uiHoverListener.isUIOverride == false)
+        {
+            towerSelection.SelectTower(gameObject);
+            Select();
+        }
+    }
+
+    public void Select()
+    {
         clicked = true;
         transform.GetChild(0).gameObject.SetActive(true);
         upgradePanel.SetActive(true);

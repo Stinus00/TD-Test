@@ -119,6 +119,7 @@ GameObject:
   - component: {fileID: 368745169924467604}
   - component: {fileID: 6044342637080266014}
   - component: {fileID: -1535811757572611640}
+  - component: {fileID: 7406635261671603111}
   m_Layer: 0
   m_Name: Gold Mine
   m_TagString: Untagged
@@ -227,7 +228,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57fd049027b8d534ca66dbcf2adbb0f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Placement
-  cost: 20
+  cost: 30
 --- !u!61 &6044342637080266014
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -287,3 +288,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectTower
   upgradePanel: {fileID: 0}
+--- !u!114 &7406635261671603111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8658506772974751441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f539b5d12b3efb42805143ad260caad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradePaths
+  towerType: 3
+  upgradePath1:
+  - rid: 2031531697585782871
+  upgradePath2: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 2031531697585782871
+      type: {class: GoldMineUpgrade, ns: , asm: Assembly-CSharp}
+      data:
+        name: Money+
+        cost: 20
+        energyGeneration: 5

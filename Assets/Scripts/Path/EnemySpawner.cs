@@ -6,15 +6,30 @@ public class EnemySpawner : MonoBehaviour
 {
 
     public GameObject nextWaveButton;
+    public GameObject restartWaveButton;
     public bool startNextWave = true;
 
     public int enemyCounter = 0;
-    public List<Waves> waves = new List<Waves>();
+    public List<Wave> waves = new List<Wave>();
+    public int previousMoney = 0;
+    public int previousLives = 0;
+
+    private PlayerStats playerStats;
 
     private int currentWave = 0;
 
+    private void Awake()
+    {
+        playerStats = FindAnyObjectByType<PlayerStats>();
+        previousMoney = playerStats.GetMoney();
+        previousLives = playerStats.GetLives();
+    }
+
     public void StartNextWave()
     {
+        previousMoney = playerStats.GetMoney();
+        previousLives = playerStats.GetLives();
+
         if(currentWave >= waves.Count)
         {
             Debug.Log("All waves completed!");
@@ -28,6 +43,36 @@ public class EnemySpawner : MonoBehaviour
 
         startNextWave = false;
         nextWaveButton.SetActive(false);
+        restartWaveButton.SetActive(false);
+
+        Debug.Log("Starting wave: " + waves[currentWave].waveName);
+
+        enemyCounter = waves[currentWave].enemies.Count;
+        Debug.Log("Enemies in current wave: " + enemyCounter);
+
+        GenerateEnergy();
+
+        StartCoroutine(SpawnEnemies());
+    }
+
+    public void RestartWave()
+    {
+        currentWave--;
+
+        playerStats.SetStats(
+            money: previousMoney,
+            lives: previousLives
+        );
+
+        if(startNextWave == false)
+        {
+            Debug.Log("Cannot start next wave yet. Current wave is still in progress.");
+            return;
+        }
+
+        startNextWave = false;
+        nextWaveButton.SetActive(false);
+        restartWaveButton.SetActive(false);
 
         Debug.Log("Starting wave: " + waves[currentWave].waveName);
 
@@ -60,6 +105,11 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
+    public void EnemyCreated()
+    {
+        enemyCounter++;
+    }
+
     public void EnemyDefeated()
     {
         enemyCounter--;
@@ -67,6 +117,8 @@ public class EnemySpawner : MonoBehaviour
         if(enemyCounter <= 0)
         {
             Debug.Log("Wave " + waves[currentWave].waveName + " completed!");
+            
+            playerStats.AddMoney(waves[currentWave].wavePayout);
 
             currentWave++;
 
@@ -79,6 +131,7 @@ public class EnemySpawner : MonoBehaviour
             {
                 startNextWave = true;
                 nextWaveButton.SetActive(true);
+                restartWaveButton.SetActive(true);
             }
         }
     }

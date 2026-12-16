@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 4351185046603399989}
   - component: {fileID: 1712309123193944712}
   - component: {fileID: 7058749717591048280}
-  - component: {fileID: 226879871621156692}
   - component: {fileID: 3766392187257930661}
+  - component: {fileID: 2050386589912831287}
   m_Layer: 0
   m_Name: Fast Enemy
   m_TagString: Enemy
@@ -37,7 +37,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1712309123193944712
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -94,6 +94,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!114 &7058749717591048280
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -109,21 +110,6 @@ MonoBehaviour:
   pathParent: {fileID: 0}
   waypointsLeft: []
   nextWaypoint: {fileID: 0}
---- !u!114 &226879871621156692
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5393756777902915516}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5ca39793951e7f44b5e716598a856b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 7
-  speed: 7
-  moneyValue: 5
 --- !u!58 &3766392187257930661
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -160,3 +146,19 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &2050386589912831287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5393756777902915516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77847250a5c084df585f8e309d2ec04a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultEnemy
+  maxHealth: 7
+  speed: 3
+  moneyValue: 5
+  reachedEnd: 0

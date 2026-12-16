@@ -15,7 +15,7 @@ public class PathFollower : MonoBehaviour
     private PlayerStats playerStats;
     private EnemyStats enemyStats;
 
-    void Start()
+    private void Start()
     {
         playerStats = FindAnyObjectByType<PlayerStats>();
         enemyStats = GetComponent<EnemyStats>();
@@ -37,7 +37,7 @@ public class PathFollower : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
         if(waypointsLeft.Count == 0)
         {
@@ -45,6 +45,7 @@ public class PathFollower : MonoBehaviour
             {
                 int loseLifeAmount = enemyStats.GetHealth();
                 playerStats.LoseLives(loseLifeAmount);
+                this.gameObject.GetComponent<EnemyStats>().ReachedEnd();
             }
 
             Destroy(gameObject);
@@ -79,5 +80,10 @@ public class PathFollower : MonoBehaviour
             nextWaypoint = waypointsLeft[0];
             target = nextWaypoint.transform.position;
         }
+    }
+
+    public List<GameObject> GetWaypoints()
+    {
+        return waypointsLeft;
     }
 }

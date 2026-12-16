@@ -7,6 +7,7 @@ public class PlaceTower : MonoBehaviour
 
     private GameObject playerActionsObj;
     private TowerSelection towerSelection;
+    private UIHoverListener uiHoverListener;
 
     private GameObject instantiatedPreview;
     private PlayerStats playerStats;
@@ -16,18 +17,19 @@ public class PlaceTower : MonoBehaviour
     {
         playerActionsObj = GameObject.Find("Player Actions");
         towerSelection = playerActionsObj.GetComponent<TowerSelection>();
+        uiHoverListener = FindAnyObjectByType<UIHoverListener>();
 
         playerStats = playerActionsObj.GetComponent<PlayerStats>();
 
-        towerPrefab = towerSelection.selectedTower;
-        towerPreview = towerSelection.selectedTowerPreview;
+        towerPrefab = towerSelection.buyingTower;
+        towerPreview = towerSelection.buyingTowerPreview;
     }
 
     public void OnMouseEnter()
     {
-
-        towerPrefab = towerSelection.selectedTower;
-        towerPreview = towerSelection.selectedTowerPreview;
+        placeable = uiHoverListener.isUIOverride == false;
+        towerPrefab = towerSelection.buyingTower;
+        towerPreview = towerSelection.buyingTowerPreview;
 
         if (towerPreview != null && instantiatedPreview == null && placeable)
         {
@@ -68,6 +70,9 @@ public class PlaceTower : MonoBehaviour
             RemovePreview(); // Clear the preview reference after placing the tower
 
             StopTowerPlacement(); // Prevent further tower placement until the player selects a new tower
+        } else if (!placeable)
+        {
+            StopTowerPlacement();
         }
     }
 
@@ -83,8 +88,8 @@ public class PlaceTower : MonoBehaviour
     void StopTowerPlacement()
     {
         placeable = false;
-        towerSelection.selectedTower = null;
-        towerSelection.selectedTowerPreview = null;
+        towerSelection.buyingTower = null;
+        towerSelection.buyingTowerPreview = null;
 
         towerPrefab = null;
         towerPreview = null;

@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 37546050016738387, guid: 31c79054231484442a011e181a622733, type: 3}
       propertyPath: m_text
-      value: $ 5
+      value: $ 10
       objectReference: {fileID: 0}
     - target: {fileID: 943729683251986186, guid: 31c79054231484442a011e181a622733, type: 3}
       propertyPath: m_Pivot.x
@@ -110,7 +110,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2237314095001065717, guid: 31c79054231484442a011e181a622733, type: 3}
       propertyPath: towerPrice
-      value: 5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2237314095001065717, guid: 31c79054231484442a011e181a622733, type: 3}
       propertyPath: towerPrefab

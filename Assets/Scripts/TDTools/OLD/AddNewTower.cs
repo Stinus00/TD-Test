@@ -129,16 +129,16 @@ public class AddNewTower : EditorWindow
                 towerRange = 1;
                 break;
             case TowerType.Basic:
-                Targetting targeting = tower.AddComponent<Targetting>();
-                targeting.range = towerRange;
-
-                Shooting shooting = tower.AddComponent<Shooting>();
-                shooting.shootInterval = towerFireRate;
-                shooting.bulletPrefab = bulletPrefab;
-                shooting.bulletDamage = bulletDamage;
-                shooting.bulletLifetime = bulletLifetime;
-                shooting.bulletSpeed = bulletSpeed;
-                shooting.bulletPierce = bulletPierce;
+                Weapon weapon = tower.AddComponent<DefaultWeapon>();
+                weapon.SetStats(
+                    bulletSpeed, // Bullet Speed
+                    bulletDamage, // Bullet Damage
+                    bulletPierce, // Bullet Pierce
+                    bulletLifetime, // Bullet Lifetime
+                    towerFireRate,
+                    towerRange
+                );
+                weapon.SetPrefab(bulletPrefab);
                 break;
             case TowerType.Support:
                 // Support Thingies
@@ -191,7 +191,7 @@ public class AddNewTower : EditorWindow
                 break;
             case TowerType.Basic:
                 preview.GetComponent<Targetting>().enabled = false;
-                preview.GetComponent<Shooting>().enabled = false;
+                preview.GetComponent<DefaultWeapon>().enabled = false;
                 break;
             case TowerType.Support:
                 // Support thingies

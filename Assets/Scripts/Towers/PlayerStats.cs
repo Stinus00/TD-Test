@@ -54,6 +54,16 @@ public class PlayerStats : MonoBehaviour
         UpdateUI();
     }
 
+    public int GetMoney()
+    {
+        return money;
+    }
+
+    public int GetLives()
+    {
+        return lives;
+    }
+
     public bool CanAfford(int amount)
     {
         return money >= amount;
@@ -82,6 +92,17 @@ public class PlayerStats : MonoBehaviour
     {
         money = 0;
         lives = 20;
+
+        UpdateUI();
+    }
+
+    public void SetStats(
+        int money,
+        int lives
+    )
+    {
+        this.money = money;
+        this.lives = lives;
 
         UpdateUI();
     }

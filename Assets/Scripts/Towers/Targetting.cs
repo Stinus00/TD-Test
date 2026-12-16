@@ -1,15 +1,24 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Targetting : MonoBehaviour
 {
-    public float range = 5.0f;
+    private float range = 5.0f;
 
     public GameObject targettingEnemy = null;
     private EnemySpawner enemySpawner;
 
     private int furthestWaypointsLeftCount = 0;
     private float furthestDistanceToNextWaypoint = 0.0f;
+
+    public void SetRange(
+        float range
+    )
+    {
+        this.range = range;
+        this.transform.GetChild(0).GetComponent<ShowTargetRadius>().UpdateRadius(this.range);
+    }
 
     // Update is called once per frame
     void Update()

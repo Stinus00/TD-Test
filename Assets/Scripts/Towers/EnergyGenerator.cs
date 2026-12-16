@@ -9,6 +9,11 @@ public class EnergyGenerator : MonoBehaviour
         energyGeneration = newEnergyGeneration;
     }
 
+    public void AddStats(int energyGeneration)
+    {
+        this.energyGeneration += energyGeneration;
+    }
+
     public void GenerateEnergy()
     {
         PlayerStats playerStats = FindAnyObjectByType<PlayerStats>();

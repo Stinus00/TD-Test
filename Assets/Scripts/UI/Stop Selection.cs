@@ -1,14 +1,23 @@
-using JetBrains.Annotations;
 using UnityEngine;
 
 public class StopSelection : MonoBehaviour
 {
     [SerializeField]
     private TowerSelection towerSelection;
+    private UIHoverListener uiHoverListener;
 
-    public void OnClick()
+    private void Awake()
     {
-        print("banana");
-        towerSelection.SelectTower(null);
+        towerSelection = FindAnyObjectByType<TowerSelection>();
+        uiHoverListener = FindAnyObjectByType<UIHoverListener>();
+    }
+
+    private void OnMouseDown()
+    {
+        if(uiHoverListener.isUIOverride == false)
+        {
+            towerSelection.SelectTower(null);
+            towerSelection.StopBuyingTower();
+        }
     }
 }

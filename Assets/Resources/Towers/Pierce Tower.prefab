@@ -262,7 +262,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08239e703eb6ece4fb1eb49fff07f52d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Targetting
-  range: 2.5
   targettingEnemy: {fileID: 0}
 --- !u!114 &5751198988621703149
 MonoBehaviour:
@@ -279,9 +278,10 @@ MonoBehaviour:
   bulletPrefab: {fileID: 4631810127160280888, guid: 71fe10ddfb5422d4886ee33ce0a1b850, type: 3}
   shootInterval: 1
   bulletSpeed: 20
-  bulletDamage: 5
+  bulletDamage: 2
   bulletPierce: 2
   bulletLifetime: 2
+  range: 2.5
 --- !u!114 &3001254135444723412
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -307,6 +307,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf4ade29327662439c793999ba5630e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoverShowRange
+  upgradePanel: {fileID: 0}
 --- !u!114 &-911836693166409494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -319,25 +320,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f539b5d12b3efb42805143ad260caad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradePaths
+  towerType: 0
   upgradePath1:
-  - name: Damage+
-    description: Double damage
-    sprite: {fileID: -5333349321414413341, guid: 06fed621ff79258439b5d3953f9a48c8, type: 3}
-    cost: 20
-    statChanges:
-      attackSpeedBoost: 0
-      damageBoost: 5
-      rangeBoost: 0
-      pierceBoost: 0
-      uniqueEffect: {fileID: 0}
+  - rid: 2031531697585782868
   upgradePath2:
-  - name: Attack Speed+
-    description: Double attackspeed
-    sprite: {fileID: -2699099447236000716, guid: 6f568ac92d67be34894fc324efac37c3, type: 3}
-    cost: 0
-    statChanges:
-      attackSpeedBoost: 0.5
-      damageBoost: 0
-      rangeBoost: 0
-      pierceBoost: 0
-      uniqueEffect: {fileID: 0}
+  - rid: 2031531697585782869
+  references:
+    version: 2
+    RefIds:
+    - rid: 2031531697585782868
+      type: {class: DefaultUpgrade, ns: , asm: Assembly-CSharp}
+      data:
+        name: Damage+
+        cost: 20
+        damage: 2
+        attackSpeed: 0
+        bulletSpeed: 0
+        bulletPierce: 0
+        bulletLifetime: 0
+        towerRange: 0
+    - rid: 2031531697585782869
+      type: {class: DefaultUpgrade, ns: , asm: Assembly-CSharp}
+      data:
+        name: Pierce+
+        cost: 10
+        damage: 0
+        attackSpeed: 0
+        bulletSpeed: 0
+        bulletPierce: 1
+        bulletLifetime: 0
+        towerRange: 1

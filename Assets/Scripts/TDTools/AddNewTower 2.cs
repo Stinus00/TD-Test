@@ -39,7 +39,6 @@ public class AddNewTower2 : EditorWindow
 
     private void OnGUI()
     {
-        Sprite defaultSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Sprites/Square.png");
         GameObject defaultBulletPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Towers/Bullets/Bullet.prefab");
 
         GUILayout.Label("Tower Properties", EditorStyles.boldLabel);
@@ -129,16 +128,16 @@ public class AddNewTower2 : EditorWindow
                 towerRange = 1;
                 break;
             case TowerType.Basic:
-                Targetting targeting = tower.AddComponent<Targetting>();
-                targeting.range = towerRange;
-
-                Shooting shooting = tower.AddComponent<Shooting>();
-                shooting.shootInterval = towerFireRate;
-                shooting.bulletPrefab = bulletPrefab;
-                shooting.bulletDamage = bulletDamage;
-                shooting.bulletLifetime = bulletLifetime;
-                shooting.bulletSpeed = bulletSpeed;
-                shooting.bulletPierce = bulletPierce;
+                Weapon weapon = tower.AddComponent<DefaultWeapon>();
+                weapon.SetStats(
+                    bulletSpeed, // Bullet Speed
+                    bulletDamage, // Bullet Damage
+                    bulletPierce, // Bullet Pierce
+                    bulletLifetime, // Bullet Lifetime
+                    towerFireRate, // Fire Rate
+                    towerRange // Range Tower
+                );
+                weapon.SetPrefab(bulletPrefab);
                 break;
             case TowerType.Support:
                 // Support Thingies
@@ -158,6 +157,9 @@ public class AddNewTower2 : EditorWindow
         tower.AddComponent<SelectTower>();
 
         tower.AddComponent<BoxCollider2D>();
+
+        UpgradePaths upgradePaths = tower.AddComponent<UpgradePaths>();
+        upgradePaths.SetTowerType(towerType);
 
         // Add Range Display
         GameObject rangeDisplay = new GameObject("Radius");
@@ -193,7 +195,7 @@ public class AddNewTower2 : EditorWindow
                 break;
             case TowerType.Basic:
                 preview.GetComponent<Targetting>().enabled = false;
-                preview.GetComponent<Shooting>().enabled = false;
+                preview.GetComponent<DefaultWeapon>().enabled = false;
                 break;
             case TowerType.Support:
                 // Support thingies

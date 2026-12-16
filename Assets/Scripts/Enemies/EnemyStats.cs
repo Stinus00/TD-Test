@@ -1,16 +1,16 @@
 using UnityEngine;
 
-public class EnemyStats : MonoBehaviour
+public abstract class EnemyStats : MonoBehaviour
 {
     public float maxHealth = 10.0f;
     private float currentHealth;
 
     public float speed = 2.0f;
     public int moneyValue = 5;
-
+    public bool reachedEnd = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected virtual void Start()
     {
         currentHealth = maxHealth;
         PathFollower pathFollower = GetComponent<PathFollower>();
@@ -20,7 +20,7 @@ public class EnemyStats : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    protected virtual void Update()
     {
         if(currentHealth <= 0)
         {
@@ -28,17 +28,22 @@ public class EnemyStats : MonoBehaviour
         }
     }
 
-    public void TakeDamage(float damage)
+    public virtual void TakeDamage(float damage)
     {
         currentHealth -= damage;
     }
 
-    public int GetHealth()
+    public virtual int GetHealth()
     {
         return Mathf.FloorToInt(currentHealth);
     }
 
-    void OnDestroy()
+    public virtual void ReachedEnd()
+    {
+        reachedEnd = true;
+    }
+
+    protected virtual void OnDestroy()
     {
         EnemySpawner spawner = FindAnyObjectByType<EnemySpawner>();
         if (spawner != null)
@@ -47,7 +52,7 @@ public class EnemyStats : MonoBehaviour
         }
         
         PlayerStats playerStats = FindAnyObjectByType<PlayerStats>();
-        if (playerStats != null)
+        if (playerStats != null && reachedEnd == false)
         {
             playerStats.AddMoney(moneyValue);
         }
