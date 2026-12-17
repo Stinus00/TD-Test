@@ -160,5 +160,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DefaultEnemy
   maxHealth: 35
   speed: 1.25
-  moneyValue: 10
+  moneyValue: 5
   reachedEnd: 0

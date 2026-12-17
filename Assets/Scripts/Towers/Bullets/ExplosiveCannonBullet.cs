@@ -6,6 +6,8 @@ public class ExplosiveCannonBullet : Bullet
     private float explosionRange = 2f;
     [SerializeField]
     private float explosionDamage = 3f;
+    [SerializeField]
+    private GameObject explosionShow;
     protected override void OnHit()
     {
         return;
@@ -13,6 +15,8 @@ public class ExplosiveCannonBullet : Bullet
 
     protected override void OnDestroyBullet()
     {
+        GameObject explosion = Instantiate(explosionShow, transform.position, transform.rotation);
+        explosion.GetComponent<ShowExplosionRadius>().UpdateRadius(explosionRange);
         Collider2D[] hitColliders = Physics2D.OverlapCircleAll(transform.position, explosionRange);
         foreach (Collider2D hitCollider in hitColliders)        {
             if (hitCollider.CompareTag("Enemy"))

@@ -160,6 +160,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BigSlimeEnemyStats
   maxHealth: 120
   speed: 1.5
-  moneyValue: 5
+  moneyValue: 10
   reachedEnd: 0
   child: {fileID: 5393756777902915516, guid: 4e98e6473b7794e34bcc7018756ff154, type: 3}

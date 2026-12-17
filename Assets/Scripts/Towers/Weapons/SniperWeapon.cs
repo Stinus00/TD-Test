@@ -6,6 +6,7 @@ using UnityEngine;
 
 public class SniperWeapon : Weapon
 {
+    [Header("Sniper Weapon")]
     [SerializeField]
     private bool isRicochet;
     [SerializeField]
@@ -13,8 +14,6 @@ public class SniperWeapon : Weapon
     [SerializeField]
     private int ricochetAmount = 0;
     private GameObject lastRicochetTarget;
-    private float lastRicochetDistanceLeft;
-    private int lastRicochetWaypointsLeft;
     List<GameObject> enemiesTargetted;
 
     protected override void Shoot()
@@ -22,8 +21,10 @@ public class SniperWeapon : Weapon
         targetting.targettingEnemy.GetComponent<EnemyStats>().TakeDamage(bulletDamage);
         if(isRicochet)
         {
-            enemiesTargetted = new();
-            enemiesTargetted.Add(targetting.targettingEnemy);
+            enemiesTargetted = new()
+            {
+                targetting.targettingEnemy
+            };
             lastRicochetTarget = targetting.targettingEnemy;
             StartCoroutine(StartRicochet());
         }

@@ -14,6 +14,7 @@ public class UpgradePaths : MonoBehaviour
 
     private Weapon weapon;
     private EnergyGenerator energyGenerator;
+    private Spawning spawning;
     private PlayerStats playerStats;
 
     private void Awake()
@@ -41,6 +42,17 @@ public class UpgradePaths : MonoBehaviour
                 foreach(Upgrade upgrade in upgradePath2)
                 {
                     upgrade.Initialize(energyGenerator);
+                }
+                break;
+            case TowerType.Spawner:
+                spawning = this.gameObject.GetComponent<Spawning>();
+                foreach(Upgrade upgrade in upgradePath1)
+                {
+                    upgrade.Initialize(spawning);
+                }
+                foreach(Upgrade upgrade in upgradePath2)
+                {
+                    upgrade.Initialize(spawning);
                 }
                 break;
         }

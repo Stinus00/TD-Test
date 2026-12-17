@@ -304,6 +304,7 @@ MonoBehaviour:
   towerType: 0
   upgradePath1:
   - rid: 2031531697585782872
+  - rid: 2031531720458371157
   upgradePath2:
   - rid: 2031531697585782873
   references:
@@ -314,7 +315,7 @@ MonoBehaviour:
       data:
         name: Damage+
         cost: 20
-        damage: 4
+        damage: 3
         attackSpeed: 0
         bulletSpeed: 0
         bulletPierce: 0
@@ -323,14 +324,28 @@ MonoBehaviour:
     - rid: 2031531697585782873
       type: {class: DefaultUpgrade, ns: , asm: Assembly-CSharp}
       data:
-        name: Big Damage+
+        name: Faster
         cost: 20
-        damage: 5
-        attackSpeed: -0.3
+        damage: 0
+        attackSpeed: 0.25
         bulletSpeed: 0
         bulletPierce: 0
         bulletLifetime: 0
         towerRange: 0
+    - rid: 2031531720458371157
+      type: {class: CannonUpgrade, ns: , asm: Assembly-CSharp}
+      data:
+        name: Explosive Balls
+        cost: 20
+        damage: -5
+        attackSpeed: 0
+        bulletSpeed: 0
+        bulletPierce: 0
+        bulletLifetime: 0
+        towerRange: 0
+        explosionDamage: 5
+        explosionRange: 1.5
+        isExplosive: 1
 --- !u!114 &-3141703988670707569
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -344,13 +359,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CannonWeapon
   bulletPrefab: {fileID: 4631810127160280888, guid: 2a362aa31d4c1c6459b5b108d39be4f9, type: 3}
-  shootInterval: 1
-  bulletSpeed: 20
+  shootInterval: 1.5
+  bulletSpeed: 15
   bulletDamage: 4
   bulletPierce: 1
   bulletLifetime: 2
   range: 3
   isExplosive: 0
   explosiveBulletPrefab: {fileID: 4631810127160280888, guid: 41887f96ff2ae419ba9533898b0626e4, type: 3}
-  explosionRange: 2
-  explosionDamage: 5
+  explosionRange: 0
+  explosionDamage: 0

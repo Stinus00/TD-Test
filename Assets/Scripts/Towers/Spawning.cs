@@ -29,9 +29,7 @@ public class Spawning : MonoBehaviour
     // Reverses the order of the waypoints so that spawns will follow the path in the correct direction
     private List<GameObject> ReverseList(List<GameObject> list)
     {
-        Debug.Log(list);
         list.Reverse();
-        Debug.Log(list);
         return list;
     }
 
@@ -43,6 +41,20 @@ public class Spawning : MonoBehaviour
             Spawn();
             spawnTimer = spawnRate;
         }
+    }
+
+    public void AddStats(
+        GameObject spawnPrefab,
+        float spawnRate,
+        float spawnSpeed,
+        float spawnHealth
+    )
+    {
+        if(spawnPrefab != null) this.spawnPrefab = spawnPrefab;
+        this.spawnHealth += spawnHealth;
+        this.spawnRate -= spawnRate;
+        this.spawnTimer -= spawnRate;
+        this.spawnSpeed += spawnSpeed;
     }
 
     private void Spawn()

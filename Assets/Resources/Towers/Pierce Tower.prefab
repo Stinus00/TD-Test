@@ -117,10 +117,10 @@ GameObject:
   - component: {fileID: 8577380929751138240}
   - component: {fileID: 7461097733459573461}
   - component: {fileID: 4087220074349471245}
-  - component: {fileID: 5751198988621703149}
   - component: {fileID: 3001254135444723412}
   - component: {fileID: 7676637763358710192}
   - component: {fileID: -911836693166409494}
+  - component: {fileID: 5751198988621703149}
   m_Layer: 0
   m_Name: Pierce Tower
   m_TagString: Untagged
@@ -263,25 +263,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Targetting
   targettingEnemy: {fileID: 0}
---- !u!114 &5751198988621703149
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7333933352503385696}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 041e5248eeb17b74890b4dbe21903142, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Shooting
-  bulletPrefab: {fileID: 4631810127160280888, guid: 71fe10ddfb5422d4886ee33ce0a1b850, type: 3}
-  shootInterval: 1
-  bulletSpeed: 20
-  bulletDamage: 2
-  bulletPierce: 2
-  bulletLifetime: 2
-  range: 2.5
 --- !u!114 &3001254135444723412
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -332,7 +313,7 @@ MonoBehaviour:
       type: {class: DefaultUpgrade, ns: , asm: Assembly-CSharp}
       data:
         name: Damage+
-        cost: 20
+        cost: 15
         damage: 2
         attackSpeed: 0
         bulletSpeed: 0
@@ -349,4 +330,23 @@ MonoBehaviour:
         bulletSpeed: 0
         bulletPierce: 1
         bulletLifetime: 0
-        towerRange: 1
+        towerRange: 0.5
+--- !u!114 &5751198988621703149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7333933352503385696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 041e5248eeb17b74890b4dbe21903142, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shooting
+  bulletPrefab: {fileID: 4631810127160280888, guid: 71fe10ddfb5422d4886ee33ce0a1b850, type: 3}
+  shootInterval: 1
+  bulletSpeed: 20
+  bulletDamage: 2
+  bulletPierce: 2
+  bulletLifetime: 2
+  range: 2.5

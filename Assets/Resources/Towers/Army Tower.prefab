@@ -10,11 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 7583617030610421169}
   - component: {fileID: 217380926078351370}
-  - component: {fileID: 2955828481197176087}
   - component: {fileID: 6967424377770078841}
   - component: {fileID: 6531596675065282258}
   - component: {fileID: 3492060062603693179}
   - component: {fileID: -8455095760117180969}
+  - component: {fileID: 2955828481197176087}
   m_Layer: 0
   m_Name: Army Tower
   m_TagString: Untagged
@@ -98,23 +98,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &2955828481197176087
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1103174834460107428}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee3705be3092f114181ac4034f5b7ed4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  spawnPrefab: {fileID: 4631810127160280888, guid: 8f4310527882d9f4fb21f4cc59fe8240, type: 3}
-  spawnRate: 20
-  spawnHealth: 30
-  spawnSpeed: 1
-  waypointObjects: []
 --- !u!114 &6967424377770078841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -200,11 +183,48 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradePaths
   towerType: 1
-  upgradePath1: []
-  upgradePath2: []
+  upgradePath1:
+  - rid: 2031531720458371159
+  upgradePath2:
+  - rid: 2031531720458371160
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 2031531720458371159
+      type: {class: SpawnerUpgrade, ns: , asm: Assembly-CSharp}
+      data:
+        name: Spawn Rate+
+        cost: 10
+        spawnPrefab: {fileID: 0}
+        spawnRate: 5
+        spawnHealth: 0
+        spawnSpeed: 0
+    - rid: 2031531720458371160
+      type: {class: SpawnerUpgrade, ns: , asm: Assembly-CSharp}
+      data:
+        name: Extra Health
+        cost: 10
+        spawnPrefab: {fileID: 0}
+        spawnRate: 0
+        spawnHealth: 10
+        spawnSpeed: 0
+--- !u!114 &2955828481197176087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1103174834460107428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee3705be3092f114181ac4034f5b7ed4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  spawnPrefab: {fileID: 4631810127160280888, guid: 8f4310527882d9f4fb21f4cc59fe8240, type: 3}
+  spawnRate: 20
+  spawnHealth: 30
+  spawnSpeed: 1
+  waypointObjects: []
 --- !u!1 &1955967703657559396
 GameObject:
   m_ObjectHideFlags: 0

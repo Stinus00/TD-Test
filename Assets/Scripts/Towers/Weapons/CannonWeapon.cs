@@ -10,7 +10,7 @@ public class CannonWeapon : Weapon
     [SerializeField]
     private float explosionRange;
     [SerializeField]
-    private int explosionDamage;
+    private float explosionDamage;
 
     protected override void Shoot()
     {
@@ -35,6 +35,31 @@ public class CannonWeapon : Weapon
 
             shootTimer = shootInterval;
         }
-        
+    }
+
+    public void AddStats(
+        float bulletSpeed, 
+        float bulletDamage, 
+        int bulletPierce, 
+        float bulletLifetime, 
+        float attackSpeed, 
+        float towerRange,
+        bool isExplosive,
+        float explosionRange,
+        float explosionDamage
+    )
+    {
+        base.AddStats(
+            bulletDamage: bulletDamage,
+            bulletLifetime: bulletLifetime,
+            bulletPierce: bulletPierce,
+            bulletSpeed: bulletSpeed,
+            attackSpeed: attackSpeed,
+            towerRange: towerRange
+        );
+
+        this.isExplosive = isExplosive;
+        this.explosionDamage += explosionDamage;
+        this.explosionRange += explosionRange;
     }
 }

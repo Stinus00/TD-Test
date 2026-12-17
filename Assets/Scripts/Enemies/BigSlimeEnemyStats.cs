@@ -15,7 +15,9 @@ public class BigSlimeEnemyStats : EnemyStats
     protected override void OnDestroy()
     {
         EnemySpawner spawner = FindAnyObjectByType<EnemySpawner>();
-        if (spawner != null)
+        PlayerStats playerStats = FindAnyObjectByType<PlayerStats>();
+        
+        if (playerStats != null && reachedEnd == false && spawner != null)
         {
             spawner.EnemyCreated();
             int radius = 1;
@@ -27,11 +29,7 @@ public class BigSlimeEnemyStats : EnemyStats
             spawnPos = transform.position + UnityEngine.Random.insideUnitSphere * radius;
             GameObject newChild2 = Instantiate(child, spawnPos, transform.rotation);
             newChild2.GetComponent<PathFollower>().SetWaypoints(pathFollower.GetWaypoints());
-        }
-        
-        PlayerStats playerStats = FindAnyObjectByType<PlayerStats>();
-        if (playerStats != null && reachedEnd == false)
-        {
+
             playerStats.AddMoney(moneyValue);
         }
     }

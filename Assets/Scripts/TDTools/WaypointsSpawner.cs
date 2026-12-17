@@ -41,7 +41,7 @@ public class WaypointsSpawner : EditorWindow
         for (int i = 0; i < numberOfWaypoints; i++)
         {
             // Create location spread out on the x-axis based on the index and spacing
-            Vector3 position = new Vector3(i * spacing, 0, 0);
+            Vector3 position = new Vector3(i * spacing + 0.5f, 0.5f, 0);
             GameObject waypoint = Instantiate(waypointPrefab, position, Quaternion.identity);
 
             // Add waypoint to the parent object and change name
