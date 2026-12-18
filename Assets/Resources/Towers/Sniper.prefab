@@ -243,6 +243,10 @@ MonoBehaviour:
   bulletPierce: 0
   bulletLifetime: 0
   range: 4.5
+  isRicochet: 0
+  ricochetRange: 1
+  ricochetAmount: 0
+  particle: {fileID: 5559768052371259836, guid: 7515b20f7955340e698a7459ff82b924, type: 3}
 --- !u!1 &8400476959793905386
 GameObject:
   m_ObjectHideFlags: 0

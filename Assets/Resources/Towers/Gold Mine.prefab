@@ -120,6 +120,7 @@ GameObject:
   - component: {fileID: 6044342637080266014}
   - component: {fileID: -1535811757572611640}
   - component: {fileID: 7406635261671603111}
+  - component: {fileID: 4950211862412656033}
   m_Layer: 0
   m_Name: Gold Mine
   m_TagString: Untagged
@@ -303,7 +304,8 @@ MonoBehaviour:
   towerType: 3
   upgradePath1:
   - rid: 2031531697585782871
-  upgradePath2: []
+  upgradePath2:
+  - rid: 2031531742893178965
   references:
     version: 2
     RefIds:
@@ -312,4 +314,34 @@ MonoBehaviour:
       data:
         name: Money+
         cost: 20
-        energyGeneration: 5
+        energyGeneration: 10
+    - rid: 2031531742893178965
+      type: {class: GoldMineSpawnerUpgrade, ns: , asm: Assembly-CSharp}
+      data:
+        name: Miner Spawn
+        cost: 20
+        startSpawning: 1
+        spawnPrefab: {fileID: 4631810127160280888, guid: 268b96bf1bda14a5cb3a16c5df5d9d43, type: 3}
+        spawnRate: -20
+        spawnHealth: 5
+        spawnSpeed: 0.5
+        spawnEarning: 5
+--- !u!114 &4950211862412656033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8658506772974751441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca3d13167f1c04ec2a0d97b91be23aed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerSpawning
+  spawnPrefab: {fileID: 0}
+  spawnRate: 0
+  spawnHealth: 0
+  spawnSpeed: 0
+  waypointObjects: []
+  money: 0
+  startSpawning: 0

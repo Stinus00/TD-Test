@@ -20,41 +20,41 @@ public class UpgradePaths : MonoBehaviour
     private void Awake()
     {
         playerStats = FindAnyObjectByType<PlayerStats>();
-        switch (towerType)
+        if(GetComponent<Weapon>() != null)
         {
-            case TowerType.Basic:
-                weapon = this.gameObject.GetComponent<Weapon>();
-                foreach(Upgrade upgrade in upgradePath1)
-                {
-                    upgrade.Initialize(weapon);
-                }
-                foreach(Upgrade upgrade in upgradePath2)
-                {
-                    upgrade.Initialize(weapon);
-                }
-                break;
-            case TowerType.Energy:
-                energyGenerator = this.gameObject.GetComponent<EnergyGenerator>();
-                foreach(Upgrade upgrade in upgradePath1)
-                {
-                    upgrade.Initialize(energyGenerator);
-                }
-                foreach(Upgrade upgrade in upgradePath2)
-                {
-                    upgrade.Initialize(energyGenerator);
-                }
-                break;
-            case TowerType.Spawner:
-                spawning = this.gameObject.GetComponent<Spawning>();
-                foreach(Upgrade upgrade in upgradePath1)
-                {
-                    upgrade.Initialize(spawning);
-                }
-                foreach(Upgrade upgrade in upgradePath2)
-                {
-                    upgrade.Initialize(spawning);
-                }
-                break;
+            weapon = this.gameObject.GetComponent<Weapon>();
+            foreach(Upgrade upgrade in upgradePath1)
+            {
+                upgrade.Initialize(weapon);
+            }
+            foreach(Upgrade upgrade in upgradePath2)
+            {
+                upgrade.Initialize(weapon);
+            }
+        }
+        if(GetComponent<EnergyGenerator>() != null)
+        {
+            energyGenerator = this.gameObject.GetComponent<EnergyGenerator>();
+            foreach(Upgrade upgrade in upgradePath1)
+            {
+                upgrade.Initialize(energyGenerator);
+            }
+            foreach(Upgrade upgrade in upgradePath2)
+            {
+                upgrade.Initialize(energyGenerator);
+            }
+        }
+        if(GetComponent<Spawning>() != null)
+        {
+            spawning = this.gameObject.GetComponent<Spawning>();
+            foreach(Upgrade upgrade in upgradePath1)
+            {
+                upgrade.Initialize(spawning);
+            }
+            foreach(Upgrade upgrade in upgradePath2)
+            {
+                upgrade.Initialize(spawning);
+            }
         }
     }
 

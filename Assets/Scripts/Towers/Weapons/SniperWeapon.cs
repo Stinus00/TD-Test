@@ -15,10 +15,16 @@ public class SniperWeapon : Weapon
     private int ricochetAmount = 0;
     private GameObject lastRicochetTarget;
     List<GameObject> enemiesTargetted;
+    [SerializeField]
+    ParticleSystem particle;
 
     protected override void Shoot()
     {
         targetting.targettingEnemy.GetComponent<EnemyStats>().TakeDamage(bulletDamage);
+        Transform transformEnemy = targetting.targettingEnemy.transform;
+        Vector3 enemyPosition = new Vector3(transformEnemy.position.x, transformEnemy.position.y, -10);
+        Quaternion rotation = Quaternion.Euler(-90, 0, 0);
+        Instantiate(particle, enemyPosition, rotation);
         if(isRicochet)
         {
             enemiesTargetted = new()
@@ -50,6 +56,10 @@ public class SniperWeapon : Weapon
             if(enemy == null) break;
             enemy.GetComponent<EnemyStats>().TakeDamage(bulletDamage);
             enemiesTargetted.Add(enemy);
+            Transform enemyTransform = enemy.transform;
+            Vector3 enemyPosition = new Vector3(enemyTransform.position.x, enemyTransform.position.y, -10);
+            Quaternion rotation = Quaternion.Euler(-90, 0, 0);
+            Instantiate(particle, enemyPosition, rotation);
         }
     }
 

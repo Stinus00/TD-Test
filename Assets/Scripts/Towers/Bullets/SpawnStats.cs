@@ -1,18 +1,19 @@
+using Unity.IO.LowLevel.Unsafe;
 using UnityEngine;
 
-public class SpawnStats : MonoBehaviour
+public abstract class SpawnStats : MonoBehaviour
 {
-    private float maxHealth;
+    protected float maxHealth;
     [SerializeField]
-    private float currentHealth;
+    protected float currentHealth;
 
-    public void SetHealth(float health)
+    public virtual void SetHealth(float health)
     {
         maxHealth = health;
         currentHealth = health;
     }
 
-    void TakeDamage(float damage)
+    protected virtual void TakeDamage(float damage)
     {
         currentHealth -= damage;
         if (currentHealth <= 0)
@@ -22,7 +23,7 @@ public class SpawnStats : MonoBehaviour
         }
     }
 
-    void OnTriggerEnter2D(Collider2D collision)
+    protected virtual void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Enemy"))
         {

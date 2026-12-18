@@ -120,7 +120,7 @@ public class AddNewTower2 : EditorWindow
         switch(towerType)
         {
             case TowerType.Spawner:
-                Spawning spawner = tower.AddComponent<Spawning>();
+                Spawning spawner = tower.AddComponent<DefaultSpawning>();
                 spawner.spawnRate = towerSpawnRate;
                 spawner.spawnPrefab = bulletPrefab;
                 spawner.spawnHealth = bulletDamage;
@@ -191,7 +191,7 @@ public class AddNewTower2 : EditorWindow
         switch(towerType)
         {
             case TowerType.Spawner:
-                preview.GetComponent<Spawning>().enabled = false;
+                preview.GetComponent<DefaultSpawning>().enabled = false;
                 break;
             case TowerType.Basic:
                 preview.GetComponent<Targetting>().enabled = false;

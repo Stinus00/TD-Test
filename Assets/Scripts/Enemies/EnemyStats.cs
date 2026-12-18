@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public abstract class EnemyStats : MonoBehaviour
@@ -8,10 +9,14 @@ public abstract class EnemyStats : MonoBehaviour
     public float speed = 2.0f;
     public int moneyValue = 5;
     public bool reachedEnd = false;
+    private SpriteRenderer spriteRenderer;
+    private Color originalColor;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
     {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        originalColor = spriteRenderer.color;
         currentHealth = maxHealth;
         PathFollower pathFollower = GetComponent<PathFollower>();
         if (pathFollower != null)        {
@@ -31,6 +36,14 @@ public abstract class EnemyStats : MonoBehaviour
     public virtual void TakeDamage(float damage)
     {
         currentHealth -= damage;
+        StartCoroutine(SpriteChange());
+    }
+
+    private IEnumerator SpriteChange()
+    {
+        spriteRenderer.color = Color.red;
+        yield return new WaitForSeconds(0.2f);
+        spriteRenderer.color = originalColor;
     }
 
     public virtual int GetHealth()

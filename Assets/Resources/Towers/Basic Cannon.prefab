@@ -337,7 +337,7 @@ MonoBehaviour:
       data:
         name: Explosive Balls
         cost: 20
-        damage: -5
+        damage: -3
         attackSpeed: 0
         bulletSpeed: 0
         bulletPierce: 0

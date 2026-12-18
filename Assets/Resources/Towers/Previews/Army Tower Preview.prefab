@@ -8,6 +8,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -8455095760117180969, guid: 742fe24e94e60cc418e9909bad92f573, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 505626280886979641, guid: 742fe24e94e60cc418e9909bad92f573, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1103174834460107428, guid: 742fe24e94e60cc418e9909bad92f573, type: 3}
       propertyPath: m_Name
       value: Army Tower Preview
@@ -17,6 +25,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2955828481197176087, guid: 742fe24e94e60cc418e9909bad92f573, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3492060062603693179, guid: 742fe24e94e60cc418e9909bad92f573, type: 3}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}

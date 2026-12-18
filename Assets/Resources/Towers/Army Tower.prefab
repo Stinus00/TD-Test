@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6531596675065282258}
   - component: {fileID: 3492060062603693179}
   - component: {fileID: -8455095760117180969}
-  - component: {fileID: 2955828481197176087}
+  - component: {fileID: 505626280886979641}
   m_Layer: 0
   m_Name: Army Tower
   m_TagString: Untagged
@@ -208,7 +208,7 @@ MonoBehaviour:
         spawnRate: 0
         spawnHealth: 10
         spawnSpeed: 0
---- !u!114 &2955828481197176087
+--- !u!114 &505626280886979641
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -217,13 +217,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1103174834460107428}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee3705be3092f114181ac4034f5b7ed4, type: 3}
+  m_Script: {fileID: 11500000, guid: 8a6cccf62dae3463680a696fb7312c8b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultSpawning
   spawnPrefab: {fileID: 4631810127160280888, guid: 8f4310527882d9f4fb21f4cc59fe8240, type: 3}
   spawnRate: 20
   spawnHealth: 30
-  spawnSpeed: 1
+  spawnSpeed: 0.75
   waypointObjects: []
 --- !u!1 &1955967703657559396
 GameObject:

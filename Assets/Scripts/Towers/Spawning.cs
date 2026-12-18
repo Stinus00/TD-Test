@@ -1,19 +1,19 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class Spawning : MonoBehaviour
+public abstract class Spawning : MonoBehaviour
 {
     public GameObject spawnPrefab;
     public float spawnRate = 1f;
-    private float spawnTimer;
+    protected float spawnTimer;
 
     public float spawnHealth = 100f;
     public float spawnSpeed = 1f;
 
     public List<GameObject> waypointObjects = new List<GameObject>();
-    private Waypoints waypoints;
+    protected Waypoints waypoints;
 
-    void Start()
+    protected virtual void Start()
     {
         spawnTimer = spawnRate;
         waypoints = FindAnyObjectByType<Waypoints>();
@@ -27,14 +27,15 @@ public class Spawning : MonoBehaviour
     }
 
     // Reverses the order of the waypoints so that spawns will follow the path in the correct direction
-    private List<GameObject> ReverseList(List<GameObject> list)
+    protected virtual List<GameObject> ReverseList(List<GameObject> list)
     {
         list.Reverse();
         return list;
     }
 
-    void Update()
+    protected virtual void Update()
     {
+        if(spawnRate == 0) return; 
         spawnTimer -= Time.deltaTime;
         if (spawnTimer <= 0)
         {
@@ -43,7 +44,7 @@ public class Spawning : MonoBehaviour
         }
     }
 
-    public void AddStats(
+    public virtual void AddStats(
         GameObject spawnPrefab,
         float spawnRate,
         float spawnSpeed,
@@ -57,8 +58,10 @@ public class Spawning : MonoBehaviour
         this.spawnSpeed += spawnSpeed;
     }
 
-    private void Spawn()
+    protected virtual void Spawn()
     {
+        if(spawnPrefab == null) return;
+
         GameObject lastWaypoint = waypointObjects[0];
 
         GameObject spawnedObject = Instantiate(spawnPrefab, lastWaypoint.transform.position, transform.rotation);
